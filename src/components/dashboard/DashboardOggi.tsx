@@ -9,6 +9,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Compass,
   Eraser,
   FileText,
   GraduationCap,
@@ -17,7 +18,6 @@ import {
   PenTool,
   Pin,
   Plus,
-  RefreshCw,
   RotateCcw,
   Search,
   Sparkles,
@@ -32,6 +32,7 @@ import {
   BrandBurst,
   BrandBurstTrio,
   SmemoriaBulbIcon,
+  SmemoriaWordmark,
   TricolorBar,
 } from '@/components/brand/BrandAssets';
 import { PomodoroWidget } from './PomodoroWidget';
@@ -44,6 +45,15 @@ interface DashboardOggiProps {
   onOpenSearch: () => void;
 }
 
+const PAYOFF_DESTINATIONS: { section: SectionId; cta: string }[] = [
+  { section: 'kanban', cta: 'Apri Sessione Kanban' },
+  { section: 'flashcard', cta: 'Apri Flashcard FSRS' },
+  { section: 'appunti', cta: 'Apri App-unti' },
+  { section: 'calendario', cta: 'Apri Calendario Appelli' },
+  { section: 'libretto', cta: 'Apri Libretto Esami' },
+  { section: 'lavagna', cta: 'Apri Lavagna & Schizzi' },
+];
+
 export const DashboardOggi: React.FC<DashboardOggiProps> = ({
   studentName,
   degreeTargetCfu,
@@ -51,10 +61,6 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
   onCreateNote,
   onOpenSearch,
 }) => {
-  const [quoteIdx, setQuoteIdx] = useState(() => {
-    const dayOfYear = Math.floor(Date.now() / 86400000);
-    return dayOfYear % OFFICIAL_BRAND_QUOTES.length;
-  });
   const [newPostIt, setNewPostIt] = useState('');
   const [postItColor, setPostItColor] = useState<'yellow' | 'blue' | 'red'>('yellow');
   const [demoNotice, setDemoNotice] = useState<string | null>(null);
@@ -105,8 +111,6 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
     };
   }, [exams, flashcards]);
 
-  const quote = OFFICIAL_BRAND_QUOTES[quoteIdx];
-
   const showToast = (msg: string) => {
     setDemoNotice(msg);
     window.setTimeout(() => setDemoNotice(null), 3800);
@@ -134,15 +138,33 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
 
   const scrollCarousel = (dir: -1 | 1) => {
     if (!carouselRef.current) return;
-    carouselRef.current.scrollBy({ left: dir * 350, behavior: 'smooth' });
+    carouselRef.current.scrollBy({ left: dir * 355, behavior: 'smooth' });
   };
 
   const featureCards = [
     {
+      id: 'demo-overview',
+      isIntro: true,
+      title: 'La Demo Economia',
+      subtitle: 'Studente UNISA a metà percorso (90 / 180 CFU)',
+      description:
+        'Questa demo simula uno studente di Economia al 50% della triennale: 11 esami superati, 5 in sessione, appunti di Marketing/Finanza/EGI, lavagne e flashcard. Modifica tutto liberamente o svuotala per iniziare da zero!',
+      metric: isWorkspaceEmpty ? 'Diario vuoto · 0 elementi' : `${stats.totalCfu}/${degreeTargetCfu} CFU · ${totalItems} dati live`,
+      engine: 'Demo Interattiva',
+      accentBg: 'bg-[#006dff]',
+      accentSoft: 'bg-[#fdbd21] text-slate-950',
+      borderHover: 'hover:border-[#006dff]',
+      burst: 'yellow' as const,
+      icon: Compass,
+      cta: isWorkspaceEmpty ? 'Ri-riempi Demo' : 'Apri Libretto',
+      onOpen: isWorkspaceEmpty ? handleRefillDemo : () => onNavigate('libretto'),
+    },
+    {
       id: 'appunti',
+      isIntro: false,
       title: 'App-unti Perfetti',
       subtitle: 'Editor a blocchi stile Notion',
-      description: 'Scrivi lezioni con /comandi, checklist, formule e scarica in Markdown.',
+      description: 'Scrivi lezioni con /comandi, checklist, formule e scarica i tuoi appunti in Markdown.',
       metric: `${allNotes.length} ${allNotes.length === 1 ? 'pagina' : 'pagine'}`,
       engine: 'BlockNote',
       accentBg: 'bg-[#006dff]',
@@ -150,10 +172,12 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
       borderHover: 'hover:border-[#006dff]',
       burst: 'blue' as const,
       icon: BookOpen,
+      cta: 'Apri',
       onOpen: () => onNavigate('appunti'),
     },
     {
       id: 'libretto',
+      isIntro: false,
       title: 'Libretto Esami',
       subtitle: 'Media ponderata, CFU & simulatore',
       description: 'Monitora il percorso di Economia, calcola la base di laurea e simula il prossimo voto.',
@@ -167,10 +191,12 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
       borderHover: 'hover:border-[#fdbd21]',
       burst: 'yellow' as const,
       icon: GraduationCap,
+      cta: 'Apri',
       onOpen: () => onNavigate('libretto'),
     },
     {
       id: 'kanban',
+      isIntro: false,
       title: 'Sessione Kanban',
       subtitle: 'Esami drag & drop per appello',
       description: 'Sposta gli esami da preparare fino a Superato: il Libretto si aggiorna da solo!',
@@ -181,10 +207,12 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
       borderHover: 'hover:border-[#ee4239]',
       burst: 'red' as const,
       icon: Kanban,
+      cta: 'Apri',
       onOpen: () => onNavigate('kanban'),
     },
     {
       id: 'lavagna',
+      isIntro: false,
       title: 'Lavagna & Schizzi',
       subtitle: 'Mappe concettuali a mano libera',
       description: 'Disegna Business Model, 5 Forze di Porter e schemi veloci come sul diario cartaceo.',
@@ -195,10 +223,12 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
       borderHover: 'hover:border-[#006dff]',
       burst: 'blue' as const,
       icon: PenTool,
+      cta: 'Apri',
       onOpen: () => onNavigate('lavagna'),
     },
     {
       id: 'calendario',
+      isIntro: false,
       title: 'Calendario Appelli',
       subtitle: 'Lezioni, scadenze e sessioni studio',
       description: 'Vista settimanale, mensile e lista per non saltare più nessun appello (o quasi).',
@@ -209,10 +239,12 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
       borderHover: 'hover:border-[#ee4239]',
       burst: 'red' as const,
       icon: Calendar,
+      cta: 'Apri',
       onOpen: () => onNavigate('calendario'),
     },
     {
       id: 'flashcard',
+      isIntro: false,
       title: 'Flashcard FSRS',
       subtitle: 'Ripetizione spaziata scientifica',
       description: 'Ripassa LTV, VAN, WACC e definizioni d’esame con lo stesso algoritmo di Anki.',
@@ -223,10 +255,12 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
       borderHover: 'hover:border-[#fdbd21]',
       burst: 'yellow' as const,
       icon: Layers,
+      cta: 'Apri',
       onOpen: () => onNavigate('flashcard'),
     },
     {
       id: 'ricerca',
+      isIntro: false,
       title: 'Ricerca Ctrl+K',
       subtitle: 'Motore full-text 100% offline',
       description: 'Trova in millisecondi qualsiasi appunto, esame, lavagna o flashcard nel diario.',
@@ -237,6 +271,7 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
       borderHover: 'hover:border-[#006dff]',
       burst: 'blue' as const,
       icon: Search,
+      cta: 'Apri',
       onOpen: onOpenSearch,
     },
   ];
@@ -270,7 +305,7 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 pb-10">
+    <div className="mx-auto max-w-6xl space-y-7 pb-10">
       {/* NOTIFICA AZIONE DEMO */}
       {demoNotice && (
         <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#006dff]/30 bg-[#006dff]/10 px-4 py-3 text-sm font-bold text-[#006dff]">
@@ -281,29 +316,36 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
         </div>
       )}
 
-      {/* HERO DIARIO DEL GIORNO — Stile Copy Ufficiali + Controllo Svuota / Ri-riempi Demo */}
+      {/* 1. HERO: SPIEGAZIONE BREVE DEL PROGETTO SMEMORIA */}
       <motion.section
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         className="relative overflow-hidden rounded-3xl border border-[var(--smemo-border)] bg-[var(--smemo-surface-elevated)] shadow-sm"
       >
-        <div className="flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
-          <div className="space-y-3">
+        <div className="flex flex-col gap-6 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+          <div className="max-w-3xl space-y-3.5">
             <div className="flex flex-wrap items-center gap-2.5">
               <SmemoriaBulbIcon className="h-9 w-9 shrink-0" />
-              <span className="rounded-full bg-[#006dff]/10 px-3 py-1 text-xs font-bold capitalize text-[#006dff]">
-                {formatItalianDate()}
+              <SmemoriaWordmark variant="blue" size="md" />
+              <span className="rounded-full bg-[#006dff]/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-[#006dff]">
+                Concept Universitario · UNISA
               </span>
-              <span className="text-xs font-semibold text-[var(--smemo-text-muted)]">
-                Ciao, {studentName} 👋
+              <span className="rounded-full bg-[#fdbd21]/25 px-3 py-1 text-[11px] font-extrabold text-amber-950 dark:text-amber-200">
+                Livello 0 · Open Source · 0 €
               </span>
             </div>
 
-            <h1 className="font-display text-2xl leading-[1.08] uppercase text-[#006dff] sm:text-3xl md:text-4xl">
-              {quote.headline}
+            <h1 className="font-display text-2xl leading-[1.1] uppercase text-[var(--smemo-text)] sm:text-3xl">
+              IL DIARIO UNIVERSITARIO DIGITALE <span className="text-[#006dff]">LOCAL-FIRST</span>
             </h1>
-            <p className="max-w-2xl text-sm font-medium text-[var(--smemo-text-muted)] sm:text-base">
-              {quote.subline}
+
+            <p className="text-sm leading-relaxed text-[var(--smemo-text-muted)] sm:text-[15px]">
+              <strong>Smemoria</strong> nasce come progetto universitario dell’
+              <strong>Università degli Studi di Salerno</strong> per portare il DNA pop e
+              studentesco del diario cartaceo nel percorso universitario (19–26 anni): un workspace{' '}
+              <strong>Notion-like gratuito, open source e offline</strong> che riunisce appunti,
+              libretto esami, Kanban, lavagna, calendario e flashcard direttamente nel tuo browser,
+              senza account obbligatori né server esterni (OPEX ≈ 0 €).
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -316,16 +358,6 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
                 Scrivi nuovi App-unti!
               </button>
 
-              <button
-                type="button"
-                onClick={() => setQuoteIdx((i) => (i + 1) % OFFICIAL_BRAND_QUOTES.length)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--smemo-border)] bg-[var(--smemo-bg)] px-3.5 py-2.5 text-xs font-bold transition hover:border-[#006dff] hover:text-[#006dff]"
-              >
-                <RefreshCw className="h-3.5 w-3.5" />
-                Altra perla
-              </button>
-
-              {/* Controllo Svuota Demo / Ri-riempi Demo direttamente in Home */}
               {isWorkspaceEmpty ? (
                 <button
                   type="button"
@@ -362,17 +394,20 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
             </div>
           </div>
 
-          <div className="hidden shrink-0 flex-col items-end gap-3 md:flex">
+          <div className="hidden shrink-0 flex-col items-end gap-2.5 md:flex">
             <BrandBurstTrio iconClassName="w-8 h-8" />
-            <span className="rounded-full border border-[#006dff]/25 bg-[#006dff]/5 px-3 py-1 text-[11px] font-bold text-[#006dff]">
-              100% Local-First · Offline · 0 €
+            <span className="text-xs font-bold capitalize text-[var(--smemo-text-muted)]">
+              {formatItalianDate()}
+            </span>
+            <span className="rounded-full border border-[var(--smemo-border)] bg-[var(--smemo-surface)] px-3 py-1 text-[11px] font-bold text-[var(--smemo-text-muted)]">
+              Profilo: {studentName}
             </span>
           </div>
         </div>
         <TricolorBar className="h-1.5" />
       </motion.section>
 
-      {/* BANNER STATO DIARIO VUOTO (quando l'utente ha svuotato la demo) */}
+      {/* BANNER STATO DIARIO VUOTO */}
       {isWorkspaceEmpty && (
         <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border-2 border-dashed border-[#fdbd21] bg-[#fdbd21]/12 p-5 sm:flex-row">
           <div className="space-y-1 text-center sm:text-left">
@@ -396,15 +431,15 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
         </div>
       )}
 
-      {/* CAROSELLO GRANDE DI TUTTE LE FUNZIONI DI SMEMORIA */}
+      {/* 2. CAROSELLO GRANDE: SPIEGAZIONE DELLA DEMO + TUTTE LE FUNZIONI */}
       <section className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-xl uppercase text-[#006dff] sm:text-2xl">
-              TUTTE LE FUNZIONI DEL TUO DIARIO
+              ESPLORA LA DEMO E TUTTE LE FUNZIONI
             </h2>
             <p className="text-xs font-medium text-[var(--smemo-text-muted)] sm:text-sm">
-              Scorri il carosello e apri subito il modulo che ti serve
+              Parti dalla scheda introduttiva della demo Economia (90 CFU) e scorri tutti i moduli integrati
             </p>
           </div>
 
@@ -434,50 +469,96 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
         >
           {featureCards.map((card) => {
             const Icon = card.icon;
+            const isIntro = card.isIntro;
             return (
               <button
                 key={card.id}
                 type="button"
                 onClick={card.onOpen}
                 className={cn(
-                  'group relative flex w-[290px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border-2 border-[var(--smemo-border)] bg-[var(--smemo-surface-elevated)] p-6 text-left shadow-xs transition-all hover:-translate-y-1 hover:shadow-lg sm:w-[330px]',
-                  card.borderHover
+                  'group relative flex w-[300px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-3xl border-2 p-6 text-left shadow-xs transition-all hover:-translate-y-1 hover:shadow-lg sm:w-[340px]',
+                  isIntro
+                    ? 'border-[#006dff] bg-[#006dff] text-white'
+                    : cn(
+                        'border-[var(--smemo-border)] bg-[var(--smemo-surface-elevated)]',
+                        card.borderHover
+                      )
                 )}
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <span
                       className={cn(
-                        'flex h-14 w-14 items-center justify-center rounded-2xl text-white shadow-sm',
-                        card.accentBg,
-                        card.accentBg === 'bg-[#fdbd21]' && 'text-slate-950'
+                        'flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm',
+                        isIntro
+                          ? 'bg-white text-[#006dff]'
+                          : cn(
+                              card.accentBg,
+                              card.accentBg === 'bg-[#fdbd21]' ? 'text-slate-950' : 'text-white'
+                            )
                       )}
                     >
                       <Icon className="h-7 w-7" />
                     </span>
                     <div className="flex flex-col items-end gap-1.5">
                       <BrandBurst variant={card.burst} className="h-6 w-6" />
-                      <span className="rounded-full border border-[var(--smemo-border)] bg-[var(--smemo-surface)] px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[var(--smemo-text-muted)]">
+                      <span
+                        className={cn(
+                          'rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider',
+                          isIntro
+                            ? 'bg-white/18 text-white'
+                            : 'border border-[var(--smemo-border)] bg-[var(--smemo-surface)] text-[var(--smemo-text-muted)]'
+                        )}
+                      >
                         {card.engine}
                       </span>
                     </div>
                   </div>
 
-                  <h3 className="mt-5 font-display text-xl uppercase leading-tight text-[var(--smemo-text)] group-hover:text-[#006dff]">
+                  <h3
+                    className={cn(
+                      'mt-5 font-display text-xl uppercase leading-tight',
+                      isIntro
+                        ? 'text-white'
+                        : 'text-[var(--smemo-text)] group-hover:text-[#006dff]'
+                    )}
+                  >
                     {card.title}
                   </h3>
-                  <p className="mt-0.5 text-xs font-bold text-[#006dff]">{card.subtitle}</p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--smemo-text-muted)]">
+                  <p
+                    className={cn(
+                      'mt-0.5 text-xs font-bold',
+                      isIntro ? 'text-[#fdbd21]' : 'text-[#006dff]'
+                    )}
+                  >
+                    {card.subtitle}
+                  </p>
+                  <p
+                    className={cn(
+                      'mt-2.5 text-sm leading-relaxed',
+                      isIntro ? 'text-blue-50' : 'text-[var(--smemo-text-muted)]'
+                    )}
+                  >
                     {card.description}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--smemo-border)] pt-4">
+                <div
+                  className={cn(
+                    'mt-5 flex items-center justify-between gap-2 border-t pt-4',
+                    isIntro ? 'border-white/20' : 'border-[var(--smemo-border)]'
+                  )}
+                >
                   <span className={cn('rounded-full px-3 py-1 text-xs font-extrabold', card.accentSoft)}>
                     {card.metric}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#006dff]">
-                    Apri
+                  <span
+                    className={cn(
+                      'inline-flex items-center gap-1 text-xs font-extrabold',
+                      isIntro ? 'text-white' : 'text-[#006dff]'
+                    )}
+                  >
+                    {card.cta}
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>
@@ -487,7 +568,51 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
         </div>
       </section>
 
-      {/* 4 KPI CARDS SINTETICHE CLICCABILI */}
+      {/* 3. TUTTI I PAYOFF UFFICIALI DI SMEMORIA (stile branding/utile/copy/) */}
+      <section className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display text-xl uppercase text-[#006dff] sm:text-2xl">
+              IL TONO DI VOCE · I PAYOFF DI SMEMORIA
+            </h2>
+            <p className="text-xs font-medium text-[var(--smemo-text-muted)] sm:text-sm">
+              Tutti i claim irriverenti ufficiali del brand — clicca una card per saltare alla funzione collegata
+            </p>
+          </div>
+          <BrandBurstTrio iconClassName="w-5 h-5" />
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {OFFICIAL_BRAND_QUOTES.map((item, idx) => {
+            const dest = PAYOFF_DESTINATIONS[idx] ?? { section: 'appunti' as SectionId, cta: 'Esplora' };
+            return (
+              <button
+                key={item.headline}
+                type="button"
+                onClick={() => onNavigate(dest.section)}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[var(--smemo-border)] bg-[var(--smemo-surface-elevated)] text-left shadow-2xs transition hover:-translate-y-0.5 hover:border-[#006dff] hover:shadow-md"
+              >
+                <div className="flex flex-1 flex-col items-center px-5 pt-5 pb-4 text-center">
+                  <SmemoriaBulbIcon className="h-8 w-8 shrink-0" />
+                  <h3 className="mt-3 font-display text-lg leading-tight uppercase text-[#006dff]">
+                    {item.headline}
+                  </h3>
+                  <p className="mt-2 text-xs font-medium leading-relaxed text-[var(--smemo-text-muted)]">
+                    {item.subline}
+                  </p>
+                  <span className="mt-3 inline-flex items-center gap-1 text-[11px] font-extrabold text-[#006dff] opacity-80 transition group-hover:opacity-100">
+                    {dest.cta}
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+                <TricolorBar className="h-1.5" />
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 4. 4 KPI CARDS SINTETICHE CLICCABILI */}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <button
           type="button"
@@ -597,7 +722,7 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
         </button>
       </div>
 
-      {/* GRIGLIA PRINCIPALE: POST-IT FOGLIO A RIGHE + APPUNTI + POMODORO + AGENDA */}
+      {/* 5. GRIGLIA OPERATIVA: POST-IT + APPUNTI + POMODORO + AGENDA */}
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <div className="smemo-notebook-paper rounded-3xl border border-[var(--smemo-border)] bg-[var(--smemo-surface-elevated)] p-5 shadow-2xs">
