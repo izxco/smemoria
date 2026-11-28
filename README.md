@@ -7,19 +7,46 @@
 
 ---
 
+## Prova Smemoria subito dal telefono (QR Code per Slide & Aula)
+
+Inquadra il QR Code per aprire subito **Smemoria** sul tuo smartphone (e installarla come PWA offline in 1 click, senza login):
+
+<p align="center">
+  <a href="https://izxco.github.io/smemoria/">
+    <img src="docs/assets/qr-smemoria.png" alt="QR Code Live Demo Smemoria" width="210" />
+  </a>
+</p>
+
+*(Versioni ad alta risoluzione pronte per le slide in [`docs/assets/qr-smemoria.png`](docs/assets/qr-smemoria.png) e vettoriale [`docs/assets/qr-smemoria.svg`](docs/assets/qr-smemoria.svg)).*
+
+---
+
+## Anteprima dell'App (Demo Economia · 90 / 180 CFU)
+
+### 1. Home Diario · Carosello Funzioni & Header UNISA
+![Home Smemoria con carosello funzioni e header UNISA](docs/assets/screen-home.png)
+
+### 2. Libretto Esami · Media Ponderata, Proiezione Laurea & Grafici
+![Libretto Esami Economia con 90/180 CFU e andamento voti](docs/assets/screen-libretto.png)
+
+### 3. App-unti Perfetti · Editor a Blocchi Stile Notion (`BlockNote`)
+![App-unti Smemoria con editor BlockNote](docs/assets/screen-appunti.png)
+
+---
+
 ## Cos'è Smemoria
 
-**Smemoria** è un concept accademico che trasporta lo spirito pop e irriverente del diario scolastico italiano nel mondo universitario digitale, unendo in un'unica web app installabile i migliori moduli open source client-side:
+**Smemoria** è un concept accademico sviluppato presso l'**Università degli Studi di Salerno (UNISA)** — corso di Economia (Docente di riferimento: **Prof. Luca Carrubbo** · Main Contributor: **Giuseppe Izzo** insieme ad altri studenti del corso) — che trasporta lo spirito pop e irriverente del diario scolastico italiano nel mondo universitario digitale, unendo in un'unica web app installabile i migliori moduli open source client-side:
 
-* **Oggi · Diario del Giorno:** frasi irriverenti ufficiali, countdown al prossimo appello, bacheca post-it *"Scrivi!"* e **Timer Pomodoro** integrato.
-* **App-unti Perfetti (`BlockNote`):** editor a blocchi stile Notion con `/comandi`, checklist, codice, tabelle ed export `.md`.
-* **Lavagna & Schizzi (`Excalidraw`):** pagine da scarabocchiare a mano libera per grafi, schemi e mappe concettuali.
+* **Oggi · Diario:** presentazione del progetto, carosello grande della demo e delle funzioni, tutti i payoff ufficiali del brand, bacheca post-it *"Scrivi!"*, **Timer Pomodoro** e pulsanti 1-click **Svuota Demo / Ri-riempi Demo**.
+* **App-unti Perfetti (`BlockNote`):** editor a blocchi stile Notion con `/comandi`, checklist, tabelle ed export `.md`.
+* **Lavagna & Schizzi (`Excalidraw`):** pagine da scarabocchiare a mano libera per Business Model, 5 Forze di Porter e schemi.
 * **Sessione Kanban (`dnd-kit`):** board drag & drop (*Da preparare / In corso / Prenotato / Superato*) sincronizzata con il Libretto.
 * **Libretto Esami (`TanStack Table` + `Recharts`):** media aritmetica, media ponderata automatica, progresso CFU, simulatore del prossimo voto, proiezione base di laurea e grafico andamento.
 * **Calendario Appelli (`Schedule-X`):** vista settimanale, mensile, giornaliera e lista per lezioni, studio e appelli.
 * **Flashcard Scientifiche (`ts-fsrs`):** algoritmo di ripetizione spaziata FSRS (erede moderno di Anki).
 * **Ricerca Istantanea `Ctrl+K` (`Orama` + `cmdk`):** ricerca full-text client-side su tutto il diario.
-* **4 Copertine Smemo + Backup `.smemoria.json`:** cambio tema in 1 click e portabilità totale dei dati senza server esterni.
+* **4 Copertine Smemo + Backup `.smemoria.json`:** cambio tema in 1 click e portabilità totale dei dati senza server esterni (OPEX ≈ 0 €).
 
 ---
 
@@ -39,20 +66,12 @@ npm run preview
 
 ---
 
-## Deploy Gratuito su GitHub Pages (0 €)
-
-Il repository include già il workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
-1. Carica il progetto su un repository GitHub pubblico (branch `main`).
-2. Vai in **Settings → Pages → Build and deployment → Source** e seleziona **GitHub Actions**.
-3. Ad ogni push su `main`, Smemoria verrà compilata e pubblicata online automaticamente con HTTPS e supporto PWA offline.
-
----
-
 ## Documentazione di Progetto (`docs/`)
 
 * [`docs/posizionamento.md`](docs/posizionamento.md) — Modello di valore economico (OPEX ≈ 0 €, LTV, Phygital, Earned Media, Freemium v2)
 * [`docs/architettura.md`](docs/architettura.md) — Architettura tecnica Livello 0, diagramma Mermaid e stack open source
 * [`docs/branding.md`](docs/branding.md) — Linee guida ufficiali di brand, palette (`#006dff`, `#fdbd21`, `#ee4239`), tipografia e tone of voice
+* [`docs/assets/`](docs/assets/) — QR Code ad alta risoluzione (PNG + SVG) e screenshot live per presentazioni
 
 ---
 
