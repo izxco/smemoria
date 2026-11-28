@@ -3,7 +3,7 @@
 > **PROCRASTINATORE SERIALE? TI AIUTIAMO NOI!**
 > Il diario universitario digitale **open source, Local-First, Privacy-First e a costo infrastrutturale zero (0 €)**, pensato per gli studenti su PC, Tablet e Smartphone (PWA).
 
-**Live Demo (GitHub Pages):** https://izxco.github.io/smemoria/ · **Repository:** https://github.com/izxco/smemoria
+**Live Demo (GitHub Pages):** https://izxco.github.io/smemoria/ · **Repository:** https://github.com/izxco/smemoria · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24637896.svg)](https://doi.org/10.5281/zenodo.24637896)
 
 ---
 
