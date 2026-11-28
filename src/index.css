@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark-punk"], [data-theme="dark-punk"] *));
+
+/* =========================================================
+   SMEMORIA DESIGN TOKENS (docs/branding.md)
+   Font: DM Sans (UI + Logo) & Heading Now 71-78 (Display)
+   Colori: #ffffff, #006dff (Principali) | #fdbd21, #ee4239 (Ausiliari)
+   ========================================================= */
+
+@theme {
+  --color-smemo-blue: #006dff;
+  --color-smemo-blue-dark: #0054cc;
+  --color-smemo-yellow: #fdbd21;
+  --color-smemo-red: #ee4239;
+  --color-smemo-ink: #0f172a;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Heading Now", "Archivo Black", "DM Sans", ui-sans-serif, sans-serif;
+}
+
+:root {
+  --smemo-bg: #ffffff;
+  --smemo-surface: #f8fafc;
+  --smemo-surface-elevated: #ffffff;
+  --smemo-border: #e2e8f0;
+  --smemo-text: #0f172a;
+  --smemo-text-muted: #475569;
+  --smemo-sidebar-bg: #f8fbff;
+  --smemo-sidebar-text: #0f172a;
+  --smemo-sidebar-muted: #475569;
+  --smemo-sidebar-active-bg: #006dff;
+  --smemo-sidebar-active-text: #ffffff;
+  --smemo-accent: #006dff;
+  --smemo-accent-soft: rgba(0, 109, 255, 0.1);
+}
+
+[data-theme="blu-smemo"] {
+  --smemo-bg: #f6f9ff;
+  --smemo-surface: #ffffff;
+  --smemo-surface-elevated: #ffffff;
+  --smemo-border: #dbeafe;
+  --smemo-text: #0f172a;
+  --smemo-text-muted: #475569;
+  --smemo-sidebar-bg: #006dff;
+  --smemo-sidebar-text: #ffffff;
+  --smemo-sidebar-muted: rgba(255, 255, 255, 0.78);
+  --smemo-sidebar-active-bg: #ffffff;
+  --smemo-sidebar-active-text: #006dff;
+  --smemo-accent: #006dff;
+  --smemo-accent-soft: rgba(0, 109, 255, 0.12);
+}
+
+[data-theme="giallo-pop"] {
+  --smemo-bg: #fffdf5;
+  --smemo-surface: #ffffff;
+  --smemo-surface-elevated: #ffffff;
+  --smemo-border: #fde68a;
+  --smemo-text: #0f172a;
+  --smemo-text-muted: #475569;
+  --smemo-sidebar-bg: #fdbd21;
+  --smemo-sidebar-text: #0f172a;
+  --smemo-sidebar-muted: rgba(15, 23, 42, 0.72);
+  --smemo-sidebar-active-bg: #006dff;
+  --smemo-sidebar-active-text: #ffffff;
+  --smemo-accent: #006dff;
+  --smemo-accent-soft: rgba(253, 189, 33, 0.25);
+}
+
+[data-theme="dark-punk"] {
+  --smemo-bg: #090d16;
+  --smemo-surface: #111827;
+  --smemo-surface-elevated: #161f33;
+  --smemo-border: #243047;
+  --smemo-text: #f8fafc;
+  --smemo-text-muted: #94a3b8;
+  --smemo-sidebar-bg: #050810;
+  --smemo-sidebar-text: #f8fafc;
+  --smemo-sidebar-muted: #94a3b8;
+  --smemo-sidebar-active-bg: #006dff;
+  --smemo-sidebar-active-text: #ffffff;
+  --smemo-accent: #006dff;
+  --smemo-accent-soft: rgba(0, 109, 255, 0.22);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--smemo-bg);
+  color: var(--smemo-text);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Effetto foglio a righe ispirato a branding/utile/identita/visual-scrivi-postit.png */
+.smemo-notebook-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(0, 109, 255, 0.1) 28px
+  );
+  background-size: 100% 28px;
+}
+
+[data-theme="dark-punk"] .smemo-notebook-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(255, 255, 255, 0.06) 28px
+  );
+}
+
+/* Custom scrollbar pulita */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 109, 255, 0.55);
+}
+
+/* Adattamento contenitore Schedule-X al brand */
+.sx-react-calendar-wrapper {
+  width: 100%;
+  height: 640px;
+  max-height: calc(100vh - 220px);
+}
+
+.sx-react-calendar-wrapper .sx__calendar {
+  border-radius: 16px;
+  border-color: var(--smemo-border);
+  font-family: var(--font-sans);
+  --sx-color-primary: #006dff;
+  --sx-color-on-primary: #ffffff;
+  --sx-color-primary-container: #dbeafe;
+  --sx-color-on-primary-container: #003d99;
+}
+
+/* Adattamento BlockNote */
+.bn-container[data-color-scheme="dark"] {
+  --bn-colors-editor-background: #111827;
+  --bn-colors-editor-text: #f8fafc;
+}
+.bn-container .bn-editor {
+  padding-inline: 1.5rem;
+  min-height: 460px;
+  font-family: var(--font-sans);
+}
+
+/* Excalidraw full height */
+.excalidraw-wrapper .excalidraw {
+  font-family: var(--font-sans);
+}

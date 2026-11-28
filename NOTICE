@@ -1,0 +1,37 @@
+Smemoria — Open Source Credits & Third-Party Notices
+====================================================
+
+Smemoria è un concept accademico open source di diario universitario digitale
+(Livello 0 — Local-First, Privacy-First) costruito integrando i seguenti progetti
+open source:
+
+- BlockNote (@blocknote/core, @blocknote/react, @blocknote/mantine) — MPL-2.0
+  https://github.com/TypeCellOS/BlockNote
+- Excalidraw (@excalidraw/excalidraw) — MIT
+  https://github.com/excalidraw/excalidraw
+- dnd-kit (@dnd-kit/core, @dnd-kit/sortable) — MIT
+  https://github.com/clauderic/dnd-kit
+- TanStack Table (@tanstack/react-table) — MIT
+  https://github.com/TanStack/table
+- Recharts — MIT
+  https://github.com/recharts/recharts
+- Schedule-X (@schedule-x/calendar, @schedule-x/react) — MIT
+  https://github.com/schedule-x/schedule-x
+- ts-fsrs — MIT
+  https://github.com/open-spaced-repetition/ts-fsrs
+- Orama (@orama/orama) — Apache-2.0
+  https://github.com/oramasearch/orama
+- cmdk — MIT
+  https://github.com/pacocoursey/cmdk
+- Dexie.js — Apache-2.0
+  https://github.com/dexie/Dexie.js
+- Motion — MIT
+  https://github.com/motiondivision/motion
+- Lucide Icons — ISC
+  https://github.com/lucide-icons/lucide
+- Vite & vite-plugin-pwa — MIT
+  https://github.com/vitejs/vite / https://github.com/vite-pwa/vite-plugin-pwa
+
+Disclaimer Marchio:
+Smemoria è un progetto accademico universitario open source a scopo dimostrativo
+e non è affiliato, sponsorizzato o approvato dal marchio registrato Smemoranda.
