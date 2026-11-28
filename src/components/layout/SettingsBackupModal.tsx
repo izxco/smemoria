@@ -17,7 +17,7 @@ import {
   importWorkspaceBackup,
   setSetting,
 } from '@/db/database';
-import { resetToDemoData } from '@/db/seed';
+import { clearWorkspaceData, resetToDemoData } from '@/db/seed';
 import type { SmemoriaBackupPayload } from '@/db/types';
 import { SmemoriaWordmark, TricolorBar } from '@/components/brand/BrandAssets';
 
@@ -114,15 +114,7 @@ export const SettingsBackupModal: React.FC<SettingsBackupModalProps> = ({
     if (!window.confirm('Vuoi svuotare completamente il diario locale per ripartire da zero?')) {
       return;
     }
-    await Promise.all([
-      db.notes.clear(),
-      db.exams.clear(),
-      db.whiteboards.clear(),
-      db.calendarEvents.clear(),
-      db.flashcards.clear(),
-      db.quickNotes.clear(),
-    ]);
-    await setSetting('seeded', 'true');
+    await clearWorkspaceData();
     notify('Diario svuotato. Pronto per i tuoi dati!');
   };
 

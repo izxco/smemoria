@@ -11,7 +11,14 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'pwa-192.png', 'pwa-512.png'],
+      includeAssets: [
+        'favicon.svg',
+        'apple-touch-icon.png',
+        'pwa-192.png',
+        'pwa-512.png',
+        'unisa-logo-white.png',
+        'unisa-seal.png',
+      ],
       manifest: {
         name: 'Smemoria — Diario Universitario Digitale',
         short_name: 'Smemoria',

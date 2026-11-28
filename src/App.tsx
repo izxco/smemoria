@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Download, Menu, Search } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { db, exportWorkspaceBackup, setSetting } from '@/db/database';
 import { ensureSeeded } from '@/db/seed';
 import type { SmemoThemeId } from '@/data/brandCopy';
@@ -12,6 +12,7 @@ import {
   TricolorBar,
 } from '@/components/brand/BrandAssets';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { TopHeader } from '@/components/layout/TopHeader';
 import { SettingsBackupModal } from '@/components/layout/SettingsBackupModal';
 import { CommandPalette } from '@/components/search/CommandPalette';
 import { DashboardOggi } from '@/components/dashboard/DashboardOggi';
@@ -77,7 +78,8 @@ export function App() {
 
   const settings = useLiveQuery(() => db.settings.toArray(), []) ?? [];
   const theme = (settings.find((s) => s.key === 'theme')?.value as SmemoThemeId) || 'classic';
-  const studentName = settings.find((s) => s.key === 'studentName')?.value || 'Studente Demo';
+  const studentName =
+    settings.find((s) => s.key === 'studentName')?.value || 'Studente Economia · UNISA';
   const degreeTargetCfu = Number(settings.find((s) => s.key === 'degreeTargetCfu')?.value) || 180;
   const isDark = theme === 'dark-punk';
 
@@ -183,29 +185,13 @@ export function App() {
         />
 
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-          {/* Header mobile + barra Install PWA */}
-          <header className="flex items-center justify-between border-b border-[var(--smemo-border)] bg-[var(--smemo-surface-elevated)] px-4 py-2.5 lg:hidden">
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="rounded-xl p-2 hover:bg-black/5"
-              aria-label="Apri menu"
-            >
-              <Menu className="h-5 w-5" />
-            </button>
-            <div className="flex items-center gap-2">
-              <SmemoriaBulbIcon className="h-7 w-7" color={isDark ? '#ffffff' : '#006dff'} />
-              <SmemoriaWordmark variant={isDark ? 'white' : 'blue'} size="sm" />
-            </div>
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="rounded-xl p-2 text-[#006dff] hover:bg-[#006dff]/10"
-              aria-label="Cerca"
-            >
-              <Search className="h-5 w-5" />
-            </button>
-          </header>
+          {/* Header globale con logo UNISA e dropdown riferimenti progetto */}
+          <TopHeader
+            activeSection={activeSection}
+            isDark={isDark}
+            onOpenMobileMenu={() => setMobileMenuOpen(true)}
+            onOpenSearch={() => setSearchOpen(true)}
+          />
 
           {installEvent && (
             <div className="flex items-center justify-between gap-3 border-b border-[#006dff]/20 bg-[#006dff]/8 px-5 py-2 text-xs font-bold">
@@ -231,6 +217,7 @@ export function App() {
                     degreeTargetCfu={degreeTargetCfu}
                     onNavigate={handleNavigate}
                     onCreateNote={handleCreateNote}
+                    onOpenSearch={() => setSearchOpen(true)}
                   />
                 )}
                 {activeSection === 'appunti' && (
