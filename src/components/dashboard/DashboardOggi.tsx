@@ -336,16 +336,21 @@ export const DashboardOggi: React.FC<DashboardOggiProps> = ({
             </div>
 
             <h1 className="font-display text-2xl leading-[1.1] uppercase text-[var(--smemo-text)] sm:text-3xl">
-              IL DIARIO UNIVERSITARIO DIGITALE <span className="text-[#006dff]">LOCAL-FIRST</span>
+              IL PRODOTTO DIGITALE PENSATO PER <span className="text-[#006dff]">SMEMORANDA</span>
             </h1>
 
             <p className="text-sm leading-relaxed text-[var(--smemo-text-muted)] sm:text-[15px]">
-              <strong>Smemoria</strong> nasce come progetto universitario dell’
-              <strong>Università degli Studi di Salerno</strong> per portare il DNA pop e
-              studentesco del diario cartaceo nel percorso universitario (19–26 anni): un workspace{' '}
-              <strong>Notion-like gratuito, open source e offline</strong> che riunisce appunti,
-              libretto esami, Kanban, lavagna, calendario e flashcard direttamente nel tuo browser,
-              senza account obbligatori né server esterni (OPEX ≈ 0 €).
+              <strong>Smemoria</strong> è un progetto universitario (
+              <strong>Università degli Studi di Salerno</strong>) per la creazione di un prodotto
+              digitale pensato per <strong>Smemoranda</strong>. Smemoranda non è una software house
+              B2B come Notion, ma un <strong>brand consumer fisico</strong>: per questo
+              posizionamento un’app <strong>Local-First, gratuita e open source</strong> (OPEX ≈ 0
+              €) permette di accompagnare gli studenti anche all’università (19–26 anni) con
+              appunti, libretto, Kanban, lavagna, agenda e flashcard offline nel browser, senza
+              server esterni.{' '}
+              <span className="text-xs italic">
+                (Concept accademico indipendente, non affiliato né approvato dall’azienda.)
+              </span>
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">

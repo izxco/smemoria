@@ -300,9 +300,13 @@ export const SettingsBackupModal: React.FC<SettingsBackupModalProps> = ({
                 </div>
               ))}
             </div>
-            <p className="pt-2 text-xs text-[var(--smemo-text-muted)]">
-              <strong>Disclaimer accademico:</strong> Smemoria è un concept universitario open
-              source (licenza MIT) non affiliato né sponsorizzato dal marchio registrato Smemoranda.
+            <p className="pt-2 text-xs leading-relaxed text-[var(--smemo-text-muted)]">
+              <strong>Posizionamento & Disclaimer:</strong> Smemoria è un progetto universitario
+              open source (UNISA · licenza MIT) per la creazione di un prodotto digitale pensato per{' '}
+              <strong>Smemoranda</strong>: poiché Smemoranda è un brand consumer fisico e non una
+              software house B2B come Notion, l’architettura Local-First gratuita azzera i costi
+              server (OPEX ≈ 0 €) e favorisce la retention 19–26 anni. Concept accademico
+              indipendente, non affiliato né sponsorizzato dall’azienda.
             </p>
           </div>
         </div>

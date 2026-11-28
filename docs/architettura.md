@@ -1,7 +1,7 @@
 # Architettura Tecnica — Smemoria (Livello 0)
 
 > [!NOTE]
-> Documento di architettura del progetto **Smemoria**: diario universitario digitale *Notion-like*, **100% Local-First, Offline-First, Open Source e a costo infrastrutturale zero (OPEX ≈ 0 €)**, ospitato esclusivamente su **GitHub Pages**.
+> Documento di architettura del progetto universitario **Smemoria** (UNISA): proposta di prodotto digitale *Notion-like* pensata per **Smemoranda**. Poiché Smemoranda non è una software house B2B come Notion ma un brand consumer fisico, l'architettura scelta è **Livello 0 — 100% Local-First, Offline-First, Open Source e a costo infrastrutturale zero (OPEX ≈ 0 €)**, ospitata esclusivamente su **GitHub Pages**. *(Concept accademico indipendente, non affiliato all'azienda).*
 
 ---
 

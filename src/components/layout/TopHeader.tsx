@@ -145,8 +145,22 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
               </div>
               <TricolorBar className="h-1" />
 
-              {/* Dettagli Docente e Team Studenti */}
+              {/* Dettagli Docente, Obiettivo Progetto e Team Studenti */}
               <div className="space-y-3 p-4 text-sm">
+                <div className="rounded-xl border border-[#006dff]/25 bg-[#006dff]/6 p-3 text-xs leading-relaxed text-[var(--smemo-text)]">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#006dff]">
+                    Obiettivo · Case Study per Smemoranda
+                  </div>
+                  <p className="mt-1">
+                    Progetto universitario per la creazione di un prodotto digitale pensato per{' '}
+                    <strong>Smemoranda</strong> (brand consumer fisico, non software house B2B:
+                    app <strong>Local-First, gratuita e open source</strong>).{' '}
+                    <span className="text-[var(--smemo-text-muted)]">
+                      Concept accademico indipendente, non affiliato all’azienda.
+                    </span>
+                  </p>
+                </div>
+
                 <div className="flex items-start gap-3 rounded-xl border border-[var(--smemo-border)] bg-[var(--smemo-bg)] p-3">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#006dff]/12 text-[#006dff]">
                     <GraduationCap className="h-4 w-4" />
