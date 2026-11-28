@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Cartella privata outreach (non va su GitHub)
+contatti-smemoranda/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
