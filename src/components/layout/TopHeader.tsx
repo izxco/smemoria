@@ -189,15 +189,26 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
                       </span>
                     </div>
                     <div className="font-extrabold text-[var(--smemo-text)]">Giuseppe Izzo</div>
-                    <a
-                      href="https://github.com/izxco"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-bold text-[#006dff] hover:underline"
-                    >
-                      github.com/izxco
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <a
+                        href="https://github.com/izxco"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-[#006dff] hover:underline"
+                      >
+                        github.com/izxco
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                      <a
+                        href="https://orcid.org/0009-0002-2622-5964"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:underline dark:text-emerald-300"
+                      >
+                        ORCID 0009-0002-2622-5964
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    </div>
                   </div>
                 </div>
 

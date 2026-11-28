@@ -36,7 +36,7 @@ Inquadra il QR Code per aprire subito **Smemoria** sul tuo smartphone (e install
 
 ## Cos'è Smemoria (Progetto Universitario per Smemoranda)
 
-**Smemoria** è un progetto universitario sviluppato presso l'**Università degli Studi di Salerno (UNISA)** — corso di Economia (Docente di riferimento: **Prof. Luca Carrubbo** · Main Contributor: **Giuseppe Izzo** insieme ad altri studenti del corso) — per la **creazione di un prodotto digitale pensato per Smemoranda**.
+**Smemoria** è un progetto universitario sviluppato presso l'**Università degli Studi di Salerno (UNISA)** — corso di Economia (Docente di riferimento: **Prof. Luca Carrubbo** · Main Contributor: **Giuseppe Izzo** — [ORCID `0009-0002-2622-5964`](https://orcid.org/0009-0002-2622-5964) — insieme ad altri studenti del corso) — per la **creazione di un prodotto digitale pensato per Smemoranda**.
 
 > **Perché Local-First, gratuita e open source?**
 > **Smemoranda non è una software house B2B come Notion, ma un brand consumer fisico.** Per un brand con questo posizionamento, un'app **Local-First, gratuita e open source** (OPEX ≈ 0 €) è la scelta strategicamente più sostenibile: estende il ciclo di vita del cliente anche all'università (19–26 anni), abilita logiche *Phygital* con il cartaceo e genera marketing organico senza costi infrastrutturali.
